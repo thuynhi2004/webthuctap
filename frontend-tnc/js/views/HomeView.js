@@ -154,6 +154,166 @@ export default function HomeView(
 
       </div>
 
+    <div class="consult-floating">
+
+      <button id="consultBtn">
+        Nhận tư vấn
+      </button>
+
+    </div>
+
+    <div id="consultModal" class="consult-modal">
+
+      <div class="consult-box">
+
+        <button id="closeModal" class="close-modal">
+          ×
+        </button>
+
+        <div class="consult-left">
+
+          <img
+            src="./assets/images/booking.png"
+            alt="Tư vấn"
+          >
+
+        </div>
+
+        <div class="consult-right">
+
+          <h2>Đăng ký nhận tư vấn</h2>
+
+          <form class="consult-form">
+
+            <div class="form-group">
+              <label>
+                Họ và tên người liên hệ <span>*</span>
+              </label>
+
+              <input
+                type="text"
+                id="fullName"
+                placeholder="Nhập họ và tên"
+              >
+            </div>
+
+            <div class="form-group">
+              <label>
+                Số điện thoại <span>*</span>
+              </label>
+
+              <input
+                type="text"
+                id="phone"
+                placeholder="+84"
+              >
+            </div>
+
+            <div class="form-group">
+              <label>
+                Tên công ty <span>*</span>
+              </label>
+
+              <input
+                type="text"
+                id="companyName"
+                placeholder="Nhập tên công ty"
+              >
+            </div>
+
+            <div class="form-group">
+              <label>
+                Email công ty <span>*</span>
+              </label>
+
+              <input
+                type="email"
+                id="companyEmail"
+                placeholder="Nhập email"
+              >
+            </div>
+
+            <div class="form-group full-width">
+
+              <label>
+                Sản phẩm quan tâm <span>*</span>
+              </label>
+
+              <select id="productId">
+
+                <option value="">
+                  Chọn sản phẩm
+                </option>
+
+                ${products
+                  .map(
+                    (item) => `
+                      <option value="${item.id}">
+                        ${item.name}
+                      </option>
+                    `,
+                  )
+                  .join("")}
+
+              </select>
+
+            </div>
+
+            <div class="form-group">
+
+              <label>
+                Mã AM hỗ trợ
+              </label>
+
+              <input
+                type="text"
+                id="amCode"
+                placeholder="Nhập thông tin"
+              >
+
+            </div>
+
+            <div class="form-group">
+
+              <label>
+                Mã môi giới
+              </label>
+
+              <input
+                type="text"
+                id="brokerCode"
+                placeholder="Nhập thông tin"
+              >
+
+            </div>
+
+          </form>
+
+          <div class="consult-hotline">
+            📞 18008000 nhánh 1
+          </div>
+
+          <div class="consult-actions">
+
+            <button
+              type="button"
+              id="cancelConsult"
+            >
+              Hủy
+            </button>
+
+            <button type="button" id="submitConsult">
+              Gửi yêu cầu
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>   
+
     </section>
   `;
 }

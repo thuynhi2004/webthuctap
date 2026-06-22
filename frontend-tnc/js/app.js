@@ -5,6 +5,7 @@ import {
   getProducts,
   getProductById,
   getPackagesByProductId,
+  createConsultRequest,
 } from "./services/productService.js";
 import ProductDetailView from "./views/ProductDetailView.js";
 
@@ -45,6 +46,8 @@ async function router() {
 
     addTabEvent();
     addDetailEvent();
+    addConsultEvent();
+    addConsultSubmitEvent();
 
     return;
   }
@@ -86,6 +89,8 @@ function renderProducts() {
   addCategoryEvent();
   addSearchEvent();
   addDetailEvent();
+  addConsultEvent();
+  addConsultSubmitEvent();
 
   const searchInput = document.getElementById("searchInput");
 
@@ -155,6 +160,9 @@ function addTabEvent() {
       );
 
       addTabEvent();
+      addDetailEvent();
+      addConsultEvent();
+      addConsultSubmitEvent();
     });
   });
 }
@@ -182,6 +190,89 @@ function addDetailEvent() {
 
       location.hash = `#product-detail/${id}`;
     });
+  });
+}
+
+function addConsultEvent() {
+  const btn = document.getElementById("consultBtn");
+  const modal = document.getElementById("consultModal");
+  const close = document.getElementById("closeModal");
+  const cancel = document.getElementById("cancelConsult");
+
+  if (!btn || !modal) return;
+
+  btn.addEventListener("click", () => {
+    modal.classList.add("show");
+  });
+
+  close?.addEventListener("click", () => {
+    modal.classList.remove("show");
+  });
+
+  cancel?.addEventListener("click", () => {
+    modal.classList.remove("show");
+  });
+
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) {
+      modal.classList.remove("show");
+    }
+  });
+}
+
+function addConsultSubmitEvent() {
+  const btn = document.getElementById("submitConsult");
+
+  if (!btn) return;
+
+  btn.addEventListener("click", async () => {
+    const data = {
+      full_name: document.getElementById("fullName").value,
+
+      phone: document.getElementById("phone").value,
+
+      company_name: document.getElementById("companyName").value,
+
+      company_email: document.getElementById("companyEmail").value,
+
+      product_id: document.getElementById("productId").value,
+
+      am_code: document.getElementById("amCode").value,
+
+      broker_code: document.getElementById("brokerCode").value,
+    };
+
+    // Thêm ở đây
+    if (
+      !data.full_name ||
+      !data.phone ||
+      !data.company_name ||
+      !data.company_email ||
+      !data.product_id
+    ) {
+      alert("Vui lòng nhập đầy đủ thông tin!");
+      return;
+    }
+
+    const result = await createConsultRequest(data);
+
+    if (result.success) {
+      alert("Đăng ký tư vấn thành công!");
+
+      // Reset form
+      document.getElementById("fullName").value = "";
+      document.getElementById("phone").value = "";
+      document.getElementById("companyName").value = "";
+      document.getElementById("companyEmail").value = "";
+      document.getElementById("productId").value = "";
+      document.getElementById("amCode").value = "";
+      document.getElementById("brokerCode").value = "";
+
+      // Đóng popup
+      document.getElementById("consultModal").classList.remove("show");
+    } else {
+      alert("Đăng ký thất bại!");
+    }
   });
 }
 
