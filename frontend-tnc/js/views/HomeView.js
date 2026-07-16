@@ -4,6 +4,8 @@ export default function HomeView(
   currentCategory = "all",
   keyword = "",
 ) {
+  const user = JSON.parse(localStorage.getItem("user"));
+
   return `
     <section class="hero">
 
@@ -233,6 +235,30 @@ export default function HomeView(
               >
             </div>
 
+            <div class="form-group">
+              <label>
+                Giờ tư vấn <span>*</span>
+              </label>
+
+              <select id="bookingTime">
+                <option value="">Chọn giờ</option>
+                <option value="09:00">09:00</option>
+                <option value="13:30">13:30</option>
+                <option value="15:00">15:00</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>
+                Ngày tư vấn <span>*</span>
+              </label>
+
+              <input
+                type="date"
+                id="bookingDate"
+              >
+            </div>
+
             <div class="form-group full-width">
 
               <label>
@@ -313,6 +339,94 @@ export default function HomeView(
       </div>
 
     </div>   
+
+    <div id="contactModal" class="contact-modal">
+
+      <div class="contact-box">
+
+        <button id="closeContact" class="contact-close">
+          ×
+        </button>
+
+        <div class="contact-header">
+          <h2>Liên Hệ Với Chúng Tôi</h2>
+
+          <p>
+            Thông tin của bạn sẽ được đội ngũ Viettel SME phản hồi trong thời gian sớm nhất.
+          </p>
+        </div>
+
+        <div class="contact-form">
+
+          <div class="contact-row">
+
+            <div class="contact-group">
+              <label>Họ và tên *</label>
+
+              <input
+                type="text"
+                id="contactName"
+                value="${user ? user.name : ""}"
+                placeholder="Nguyễn Văn A"
+                ${user ? "readonly" : ""}
+              />
+
+            </div>
+
+            <div class="contact-group">
+              <label>Số điện thoại *</label>
+
+              <input
+                type="text"
+                id="contactPhone"
+                value="${user ? user.phone : ""}"
+                placeholder="0123456789"
+                ${user ? "readonly" : ""}
+              />
+
+            </div>
+
+          </div>
+
+          <div class="contact-group">
+            <label>Email *</label>
+
+              <input
+                type="email"
+                id="contactEmail"
+                value="${user ? user.email : ""}"
+                placeholder="example@gmail.com"
+                ${user ? "readonly" : ""}
+              />
+              
+          </div>
+
+          <div class="contact-group">
+            <label>Nội dung *</label>
+
+            <textarea
+              id="contactContent"
+              placeholder="Nhập nội dung liên hệ..."
+            ></textarea>
+          </div>
+
+          <div class="contact-actions">
+
+            <button id="sendContact" class="send-contact">
+              Gửi ngay
+            </button>
+
+            <button id="cancelContact" class="cancel-contact">
+              Hủy bỏ
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
 
     </section>
   `;

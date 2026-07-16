@@ -27,9 +27,18 @@
       rel="stylesheet"
     />
 
-    <!-- CSS -->
     <link rel="stylesheet" href="./css/layout.css" />
     <link rel="stylesheet" href="./css/components.css" />
+    <link rel="stylesheet" href="./css/admin.css" />
+    <link rel="stylesheet" href="./css/lienhe.css" />
+    <link rel="stylesheet" href="./css/components.css" />
+    <link rel="stylesheet" href="./css/danhgia.css" />
+    <link rel="stylesheet" href="./css/profile_user.css" />
+    <link rel="stylesheet" href="./css/newsview.css" />
+    <link rel="stylesheet" href="./css/aboutview.css" />
+    <link rel="stylesheet" href="./css/faq.css" />
+    <link rel="stylesheet" href="./css/privacyview.css" />
+    <link rel="stylesheet" href="../chatbot/FE_chatbot/css/chat_bot.css" />
   </head>
 
   <body>
@@ -46,8 +55,62 @@
       <!-- Router sẽ render HomeView, ProductView, BookingView... -->
     </main>
 
-    <!-- Chatbot nổi -->
-    <div id="chatbot-container"></div>
+    <!-- Chatbot -->
+    <div id="chat-bubble" onclick="toggleChat()">
+      <img
+        src="https://media.vietteltelecom.vn/upload/ckfinder/files/icon%20chatbot.png"
+        alt="Chatbot Icon"
+      />
+    </div>
+
+    <div id="chat-container">
+      <div class="chat-header">
+        <img
+          src="https://media.vietteltelecom.vn/upload/ckfinder/files/icon%20chatbot.png"
+          alt="Chatbot avatar"
+          class="header-avatar"
+        />
+        <span class="header-title">Trợ lý ảo SME</span>
+        <span class="close-btn" onclick="toggleChat()">&times;</span>
+      </div>
+      <div id="messages">
+        <div class="message-row bot-row">
+          <img
+            src="https://media.vietteltelecom.vn/upload/ckfinder/files/icon%20chatbot.png"
+            class="bot-avatar"
+            alt="Avatar"
+          />
+          <div class="message bot">
+            Xin chào bạn! Tôi là trợ lý ảo để hỗ trợ bạn. Tôi có thể hỗ trợ bạn
+            về các gói dịch vụ, tài khoản, tra cứu dịch vụ hoặc báo lỗi kỹ
+            thuật. Bạn cần giúp gì?
+          </div>
+        </div>
+      </div>
+
+      <div id="suggestions"></div>
+      <div class="input-area">
+        <button
+          class="menu-btn btn border-0"
+          title="Danh mục gợi ý"
+          onclick="toggleSuggestions()"
+        >
+          <i class="fa-solid fa-list"></i>
+        </button>
+        <input
+          type="text"
+          id="user-input"
+          placeholder="Nhập tin nhắn..."
+          onkeypress="if (event.key === 'Enter') handleSend();"
+        />
+        <button class="btn border-0" onclick="handleSend()">
+          <i class="fa-regular fa-paper-plane"></i>
+        </button>
+      </div>
+    </div>
+
+    <script src="../chatbot/FE_chatbot/js/views/ChatbotComponent.js"></script>
+    <script src="../chatbot/FE_chatbot/js/views/chat_logic.js"></script>
 
     <!-- Footer render bởi JS -->
     <footer id="footer"></footer>

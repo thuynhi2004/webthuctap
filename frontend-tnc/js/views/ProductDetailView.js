@@ -3,6 +3,7 @@ export default function ProductDetailView(
   currentTab = "overview",
   packages = [],
   relatedProducts = [],
+  reviews = [],
 ) {
   return `
   
@@ -81,6 +82,13 @@ export default function ProductDetailView(
           Hướng dẫn và Tài nguyên
         </button>
 
+        <button
+          class="tab-btn ${currentTab === "review" ? "active" : ""}"
+          data-tab="review"
+        >
+          Đánh giá
+        </button>
+
       </div>
 
       <div class="tab-content">
@@ -121,8 +129,10 @@ export default function ProductDetailView(
 
                     <input
                       type="range"
+                      id="priceRange"
                       min="0"
                       max="100000000"
+                      step="1000000"
                       value="100000000"
                       class="price-range"
                     >
@@ -133,7 +143,7 @@ export default function ProductDetailView(
                         0đ
                       </div>
 
-                      <div class="price-box max-price">
+                      <div class="price-box max-price" id="priceValue">
                         100.000.000đ
                       </div>
 
@@ -141,13 +151,10 @@ export default function ProductDetailView(
 
                   </div>
 
-                  <button class="clear-filter-btn">
-                    Xóa bộ lọc
-                  </button>
 
                 </div>
 
-                <div class="package-list">
+                <div class="package-list" id="packageList">
 
                   ${packages
                     .map(
@@ -294,6 +301,109 @@ export default function ProductDetailView(
             : ""
         }
 
+        ${
+          currentTab === "review"
+            ? `
+              <div class="review-container">
+
+                <div class="review-header">
+                  <h2>Đánh giá sản phẩm</h2>
+                  <p>Chia sẻ trải nghiệm của bạn về sản phẩm.</p>
+                </div>
+
+                ${
+                  localStorage.getItem("user")
+                    ? `
+                      <div class="review-form">
+
+                        <div class="rating-select">
+
+                          <span>Đánh giá:</span>
+
+                          <div class="star-rating">
+
+                            <i class="fa-solid fa-star star" data-value="1"></i>
+                            <i class="fa-solid fa-star star" data-value="2"></i>
+                            <i class="fa-solid fa-star star" data-value="3"></i>
+                            <i class="fa-solid fa-star star" data-value="4"></i>
+                            <i class="fa-solid fa-star star" data-value="5"></i>
+
+                          </div>
+
+                          <input
+                            type="hidden"
+                            id="reviewRating"
+                            value="0"
+                          >
+
+                        </div>
+
+                        <textarea
+                          id="reviewContent"
+                          placeholder="Nhập nội dung đánh giá..."
+                        ></textarea>
+
+                        <button id="submitReview">
+                          Gửi đánh giá
+                        </button>
+
+                      </div>
+                    `
+                    : `
+                      <div class="review-login">
+                        Vui lòng đăng nhập để đánh giá sản phẩm.
+                      </div>
+                    `
+                }
+
+                <div class="review-list">
+
+                  ${
+                    reviews.length
+                      ? reviews
+                          .map(
+                            (item) => `
+                        <div class="review-card">
+
+                          <div class="review-top">
+
+                            <div class="review-user">
+                              <i class="fa-solid fa-user"></i>
+                              ${item.user_name}
+                            </div>
+
+                            <div class="review-stars">
+                              ${"⭐".repeat(item.rating)}
+                            </div>
+
+                          </div>
+
+                          <p class="review-content">
+                            ${item.content}
+                          </p>
+
+                          <span class="review-date">
+                            ${item.created_at}
+                          </span>
+
+                        </div>
+                      `,
+                          )
+                          .join("")
+                      : `
+                        <div class="empty-review">
+                          Chưa có đánh giá nào.
+                        </div>
+                      `
+                  }
+
+                </div>
+
+              </div>
+            `
+            : ""
+        }
+        
       </div>
 
       <div class="related-section">

@@ -2,7 +2,7 @@
 class Database {
 
     private $host = "localhost";
-    private $dbname = "smeweb";
+    private $dbname = "webthuctap";
     private $username = "root";
     private $password = "";
 

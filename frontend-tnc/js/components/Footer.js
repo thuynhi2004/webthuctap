@@ -43,8 +43,8 @@ export default function Footer() {
         <div class="footer-col">
           <h3>Hỗ trợ</h3>
 
-          <a href="#">Câu hỏi thường gặp</a>
-          <a href="#">Chính sách sử dụng</a>
+          <a href="#/faq">Câu hỏi thường gặp</a>
+          <a href="#/privacy-policy">Chính sách sử dụng</a>
           <a href="#">Điều khoản dịch vụ</a>
         </div>
 

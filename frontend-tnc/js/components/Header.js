@@ -1,4 +1,6 @@
-export default function Header() {
+export default function Header(categories = []) {
+  const user = JSON.parse(localStorage.getItem("user"));
+
   return `
     <div class="navbar">
 
@@ -10,25 +12,128 @@ export default function Header() {
 
       <nav class="nav-menu">
 
-        <a href="#/products">
-          Sản phẩm
-        </a>
+        <div class="product-menu">
+
+          <a href="javascript:void(0)" class="product-btn">
+            Sản phẩm
+            <i class="fa-solid fa-chevron-down"></i>
+          </a>
+
+          <div class="product-dropdown">
+
+            <a href="#" data-category="all">
+              Tất cả sản phẩm
+            </a>
+
+            <a href="#" data-category="1">
+              Sản phẩm thiết yếu
+            </a>
+
+            <a href="#" data-category="2">
+              Quản trị doanh nghiệp
+            </a>
+
+            <a href="#" data-category="3">
+              Sản phẩm chuyên ngành
+            </a>
+
+            <a href="#" data-category="4">
+              Internet, viễn thông
+            </a>
+
+          </div>
+
+        </div>
 
         <a href="#/marketplace">
           Chợ ứng dụng
         </a>
 
-        <a href="#/projects">
-          Dự án tiêu biểu
-        </a>
+        <div class="news-menu">
 
-        <a href="#/booking">
+          <a href="#/projects" class="news-btn">
+            Tin tức sự kiện
+            <i class="fa-solid fa-chevron-down"></i>
+          </a>
+
+          <div class="news-dropdown">
+
+            <a href="#/news">
+              <i class="fa-solid fa-newspaper"></i>
+              Tin tức mới
+            </a>
+
+            <a href="#/promotion">
+              <i class="fa-solid fa-tags"></i>
+              Ưu đãi
+            </a>
+
+            <a href="#/discover">
+              <i class="fa-solid fa-compass"></i>
+              Khám phá
+            </a>
+
+            <a href="#/about">
+              <i class="fa-solid fa-circle-info"></i>
+              Giới thiệu
+            </a>
+
+          </div>
+
+        </div>
+
+        <a href="javascript:void(0)" id="bookingBtn">
           Đặt lịch tư vấn
         </a>
 
-        <a href="#/contact">
+        <a href="javascript:void(0)" id="contactBtn">
           Liên hệ
         </a>
+
+      ${
+        user
+          ? `
+            <div class="user-menu">
+              <button class="user-btn">
+                <i class="fa-solid fa-user"></i>
+                ${user.name}
+              </button>
+
+              <div class="dropdown-menu">
+
+                ${
+                  user.role === "admin"
+                    ? `
+                      <a href="#/admin">
+                        Trang quản trị
+                      </a>
+                    `
+                    : `
+                      <a href="#/profile">
+                        Quản lý tài khoản
+                      </a>
+                    `
+                }
+
+                <a href="#" id="logoutBtn">
+                  Đăng xuất
+                </a>
+
+              </div>
+            </div>
+          `
+          : `
+            <div class="nav-actions">
+              <a href="#/login" class="login-btn">
+                Đăng nhập
+              </a>
+
+              <a href="#/register" class="register-btn">
+                Đăng ký
+              </a>
+            </div>
+          `
+      }
 
       </nav>
 

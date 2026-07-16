@@ -10,13 +10,17 @@ class ProductCls {
 
         $this->conn = $db;
     }
-
+        
     public function getAllProducts() {
 
         $sql = "
-            SELECT *
-            FROM products
-            ORDER BY id ASC
+            SELECT 
+                p.*,
+                c.name AS category_name
+            FROM products p
+            LEFT JOIN categories c 
+                ON p.category_id = c.id
+            ORDER BY p.id ASC
         ";
 
         $stmt = $this->conn->prepare($sql);
@@ -47,4 +51,48 @@ class ProductCls {
 
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
+
+    public function getProductEdit($id)
+    {
+        $sql = "
+            SELECT *
+            FROM products
+            WHERE id = ?
+        ";
+
+        $stmt = $this->conn->prepare($sql);
+        $stmt->execute([$id]);
+
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+
+    public function updateProduct(
+        $id,
+        $name,
+        $category_id,
+        $short_description,
+        $image
+    )
+    {
+        $sql = "
+            UPDATE products
+            SET
+                name=?,
+                category_id=?,
+                short_description=?,
+                image=?
+            WHERE id=?
+        ";
+
+        $stmt = $this->conn->prepare($sql);
+
+        return $stmt->execute([
+            $name,
+            $category_id,
+            $short_description,
+            $image,
+            $id
+        ]);
+    }
+
 }

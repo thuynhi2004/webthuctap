@@ -1,5 +1,5 @@
 <?php
-/* tạo API cho FE gọi */
+/* tạo API cho FE gọi, FE dùng */
 require_once "../config/Database.php";
 require_once "../models/ProductPackageCls.php";
 require_once "config_api.php";
@@ -15,3 +15,4 @@ $productId = $_GET["product_id"] ?? 0;
 $data = $productPackage->getByProductId($productId);
 
 echo json_encode($data);
+

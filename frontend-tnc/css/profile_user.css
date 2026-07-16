@@ -1,0 +1,469 @@
+.profile-container {
+  max-width: 1400px;
+  margin: 40px auto;
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+}
+
+/* Sidebar */
+
+.profile-sidebar {
+  width: 260px;
+  background: #fff;
+  border-radius: 18px;
+  padding: 30px 20px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+  flex-shrink: 0;
+}
+
+.profile-user {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.profile-user i {
+  font-size: 65px;
+  color: #e60012;
+  margin-bottom: 15px;
+}
+
+.profile-user h3 {
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+
+.profile-user p {
+  color: #777;
+  font-size: 15px;
+  word-break: break-word;
+}
+
+.profile-tab {
+  width: 100%;
+  border: none;
+  background: #f4f4f4;
+  padding: 15px 18px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  text-align: left;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.profile-tab i {
+  margin-right: 10px;
+}
+
+.profile-tab:hover {
+  background: #ffe4e7;
+  transform: translateX(5px);
+}
+
+.profile-tab.active {
+  background: #e60012;
+  color: #fff;
+  box-shadow: 0 5px 15px rgba(230, 0, 18, 0.3);
+}
+
+/* Content */
+
+.profile-content {
+  flex: 1;
+  min-width: 0;
+  background: #fff;
+  border-radius: 18px;
+  padding: 30px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+}
+
+.profile-content h2 {
+  font-size: 32px;
+  margin-bottom: 25px;
+  color: #222;
+}
+
+/* Bảng */
+
+.profile-table {
+  overflow-x: auto;
+}
+
+.profile-table table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.profile-table thead {
+  background: #e60012;
+}
+
+.profile-table th {
+  color: white;
+  padding: 18px;
+  font-size: 16px;
+  text-align: left;
+}
+
+.profile-table td {
+  padding: 20px 15px;
+  border-bottom: 1px solid #eee;
+  vertical-align: top;
+}
+
+.profile-table tbody tr {
+  transition: all 0.3s ease;
+}
+
+.profile-table tbody tr:hover {
+  background: #fff5f5;
+}
+
+/* Trạng thái */
+
+.status-pending {
+  display: inline-block;
+  background: #fff3cd;
+  color: #856404;
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.status-success {
+  display: inline-block;
+  background: #d4edda;
+  color: #155724;
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Review */
+
+.profile-card {
+  border: 1px solid #eee;
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 20px;
+  transition: all 0.3s ease;
+}
+
+.profile-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+}
+
+.profile-card h4 {
+  color: #e60012;
+  margin-bottom: 10px;
+}
+
+.profile-stars {
+  color: #ffc107;
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+.profile-card p {
+  line-height: 1.6;
+  color: #444;
+}
+
+/* Cân lại chiều rộng các cột */
+/* Cột nội dung */
+.profile-table th:nth-child(1),
+.profile-table td:nth-child(1) {
+  width: 30%;
+}
+
+/* Cột trạng thái */
+.profile-table th:nth-child(2),
+.profile-table td:nth-child(2) {
+  width: 15%;
+  text-align: center;
+}
+
+/* Cột phản hồi */
+.profile-table th:nth-child(3),
+.profile-table td:nth-child(3) {
+  width: 40%;
+}
+
+/* Cột ngày */
+.profile-table th:nth-child(4),
+.profile-table td:nth-child(4) {
+  width: 15%;
+  text-align: center;
+}
+
+/* Nội dung liên hệ */
+
+.contact-content {
+  background: #fff5f5;
+  border: 2px solid #ffd6da;
+  border-radius: 14px;
+  padding: 16px 18px;
+  color: #444;
+  line-height: 1.6;
+
+  /* QUAN TRỌNG */
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+
+  /* BỎ flex gây lỗi */
+  display: block;
+
+  min-height: unset;
+}
+
+.contact-content:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(230, 0, 18, 0.15);
+}
+
+/*phản hồi liên hệ*/
+.reply-box {
+  background: #edf8ef;
+  border: 2px solid #39b54a;
+  border-radius: 14px;
+  padding: 16px 18px;
+  color: #226a2f;
+  line-height: 1.6;
+
+  width: 100%;
+  display: block;
+
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+.reply-box:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(57, 181, 74, 0.2);
+}
+
+.contact-date {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.8;
+}
+
+.profile-table td {
+  padding: 25px 15px;
+  vertical-align: middle;
+}
+
+.profile-table tbody tr:hover {
+  background: #fff8f8;
+}
+
+/* Ngày liên hệ */
+
+.contact-date {
+  color: #555;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Dòng dữ liệu */
+
+.profile-table tbody tr td {
+  vertical-align: middle;
+}
+
+/*hồ sơ cá nhân*/
+.profile-info-card {
+  background: #fff;
+  border-radius: 18px;
+  padding: 30px;
+  margin-bottom: 35px;
+  border: 1px solid #eee;
+}
+
+.profile-form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.profile-input label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.profile-input input {
+  width: 100%;
+  height: 50px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 0 15px;
+  background: #f8f8f8;
+}
+
+.change-password-card {
+  border-top: 1px solid #eee;
+  padding-top: 35px;
+}
+
+.change-password-card h3 {
+  margin-bottom: 25px;
+  font-size: 24px;
+}
+
+.password-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.password-grid input {
+  height: 50px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 0 15px;
+}
+
+.change-password-btn {
+  margin-top: 25px;
+  background: #e60012;
+  color: #fff;
+  border: none;
+  padding: 14px 35px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.change-password-btn:hover {
+  background: #c70010;
+}
+
+.password-input {
+  position: relative;
+}
+
+/*3 ô input đổi mật khẩu*/
+.password-input input {
+  width: 100%;
+  height: 50px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 0 45px 0 15px;
+  font-size: 15px;
+}
+
+.password-input i {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #888;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.password-input i:hover {
+  color: #e60012;
+}
+
+/* ĐẶT LỊCH */
+.booking-product {
+  display: inline-block;
+  width: 100%;
+  background: linear-gradient(135deg, #fff8f8, #ffecec);
+  border-left: 5px solid #e60012;
+  border-radius: 12px;
+  padding: 16px;
+  font-weight: 600;
+  color: #333;
+  line-height: 1.6;
+  text-align: left;
+  transition: 0.25s;
+}
+
+.booking-product:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(230, 0, 18, 0.18);
+}
+
+.booking-note {
+  line-height: 1.6;
+  text-align: left;
+  font-size: 14px;
+}
+
+.booking-confirmed {
+  color: #28a745;
+  font-weight: 600;
+}
+
+.booking-remind {
+  color: #ff9800;
+  font-weight: 600;
+}
+
+.booking-finished {
+  color: #666;
+  font-weight: 600;
+}
+
+.status-cancel {
+  display: inline-block;
+  background: #fde8e8;
+  color: #d93025;
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Căn giữa bảng Đặt lịch */
+
+.profile-table td,
+.profile-table th {
+  vertical-align: middle;
+}
+
+/* Riêng cột ghi chú */
+
+.profile-table td:last-child {
+  text-align: left;
+}
+
+/* Cột ngày giờ */
+
+.booking-time {
+  color: #666;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+/* Hiệu ứng hover */
+
+.profile-table tbody tr:hover .booking-note {
+  color: #111;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .profile-container {
+    flex-direction: column;
+  }
+
+  .profile-sidebar {
+    width: 100%;
+  }
+
+  .profile-content {
+    width: 100%;
+  }
+}

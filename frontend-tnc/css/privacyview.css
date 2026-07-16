@@ -1,0 +1,569 @@
+.privacy-page {
+  background: #f5f7fb;
+  min-height: 100vh;
+}
+
+/* ================= HERO ================= */
+
+.privacy-hero {
+  position: relative;
+  overflow: hidden;
+
+  background: linear-gradient(135deg, #e30613, #ff4455);
+
+  padding: 100px 20px 140px;
+
+  color: white;
+  text-align: center;
+}
+
+.privacy-hero::before {
+  content: "";
+  position: absolute;
+
+  width: 500px;
+  height: 500px;
+
+  background: rgba(255, 255, 255, 0.08);
+
+  border-radius: 50%;
+
+  top: -180px;
+  right: -150px;
+}
+
+.privacy-hero::after {
+  content: "";
+  position: absolute;
+
+  width: 350px;
+  height: 350px;
+
+  background: rgba(255, 255, 255, 0.05);
+
+  border-radius: 50%;
+
+  bottom: -120px;
+  left: -100px;
+}
+
+.privacy-hero-content {
+  position: relative;
+  z-index: 2;
+
+  max-width: 1000px;
+  margin: auto;
+}
+
+/* TAGS */
+
+.hero-tags {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+
+  margin-bottom: 30px;
+
+  flex-wrap: wrap;
+}
+
+.home-tag,
+.privacy-tag {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  min-width: 200px;
+  height: 58px;
+
+  padding: 0 28px;
+
+  border-radius: 50px;
+
+  font-size: 0.95rem;
+  font-weight: 700;
+
+  text-decoration: none;
+
+  transition: 0.35s ease;
+}
+
+.home-tag {
+  background: white;
+  color: #e30613;
+
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+.home-tag:hover {
+  transform: translateY(-4px);
+  background: #ffe5e8;
+}
+
+.privacy-tag {
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.privacy-hero h1 {
+  font-size: 4.5rem;
+  font-weight: 800;
+
+  margin-bottom: 25px;
+}
+
+.privacy-hero p {
+  max-width: 850px;
+
+  margin: auto;
+
+  font-size: 1.15rem;
+  line-height: 1.9;
+
+  opacity: 0.95;
+}
+
+/* ================= FLOATING CARDS ================= */
+
+.privacy-highlight {
+  max-width: 1200px;
+
+  margin: -70px auto 60px;
+
+  padding: 0 20px;
+
+  position: relative;
+  z-index: 10;
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.highlight-card {
+  background: white;
+
+  border-radius: 28px;
+
+  padding: 35px 30px;
+
+  text-align: center;
+
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+
+  transition: 0.35s ease;
+}
+
+.highlight-card:hover {
+  transform: translateY(-8px);
+}
+
+.highlight-icon {
+  width: 80px;
+  height: 80px;
+
+  margin: 0 auto 25px;
+
+  border-radius: 22px;
+
+  background: linear-gradient(135deg, #e30613, #ff4455);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: white;
+
+  font-size: 2rem;
+}
+
+.highlight-card h3 {
+  font-size: 1.4rem;
+  margin-bottom: 15px;
+  color: #111;
+}
+
+.highlight-card p {
+  color: #666;
+  line-height: 1.8;
+}
+
+/* ================= MAIN CONTENT ================= */
+
+.privacy-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 20px 80px;
+}
+
+.privacy-grid {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 35px;
+}
+
+/* SIDEBAR */
+
+.privacy-sidebar {
+  position: sticky;
+  top: 110px;
+
+  height: fit-content;
+}
+
+.sidebar-box {
+  background: white;
+
+  border-radius: 28px;
+
+  padding: 30px;
+
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.07);
+}
+
+.sidebar-box h3 {
+  margin-bottom: 25px;
+  color: #111;
+  font-size: 1.4rem;
+}
+
+.sidebar-links {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.sidebar-links a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  padding: 16px 18px;
+
+  border-radius: 16px;
+
+  text-decoration: none;
+
+  color: #444;
+  font-weight: 600;
+
+  transition: 0.3s ease;
+}
+
+.sidebar-links a:hover {
+  background: #fff1f2;
+  color: #e30613;
+}
+
+/* CONTENT */
+
+.privacy-content {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.privacy-section {
+  background: white;
+
+  border-radius: 30px;
+
+  padding: 40px;
+
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.06);
+}
+
+.privacy-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  color: #111;
+
+  font-size: 2rem;
+
+  margin-bottom: 25px;
+}
+
+.privacy-section h2 i {
+  color: #e30613;
+}
+
+.privacy-section p {
+  color: #555;
+
+  line-height: 1.9;
+
+  margin-bottom: 18px;
+
+  text-align: justify;
+}
+
+/* INFO BOX */
+
+.info-box {
+  background: linear-gradient(
+    135deg,
+    rgba(227, 6, 19, 0.08),
+    rgba(255, 68, 85, 0.08)
+  );
+
+  border-left: 5px solid #e30613;
+
+  border-radius: 20px;
+
+  padding: 25px;
+
+  margin-top: 25px;
+}
+
+.info-box strong {
+  color: #e30613;
+}
+
+/* LIST */
+
+.privacy-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+
+  margin-top: 25px;
+}
+
+.privacy-list .item {
+  background: #fafafa;
+
+  border-radius: 18px;
+
+  padding: 20px;
+
+  display: flex;
+  gap: 15px;
+
+  transition: 0.3s ease;
+}
+
+.privacy-list .item:hover {
+  background: #fff1f2;
+  transform: translateY(-4px);
+}
+
+.privacy-list .item i {
+  color: #e30613;
+  font-size: 1.3rem;
+  margin-top: 3px;
+}
+
+.privacy-list .item h4 {
+  margin-bottom: 8px;
+  color: #111;
+}
+
+.privacy-list .item p {
+  margin: 0;
+  line-height: 1.7;
+  color: #666;
+}
+
+/* PRIVACY CONTACT BOX */
+
+.privacy-contact-box {
+  margin-top: 30px;
+
+  background: linear-gradient(135deg, #e30613, #ff4455);
+
+  color: white;
+
+  border-radius: 30px;
+
+  padding: 40px;
+}
+
+.privacy-contact-box h3 {
+  font-size: 2rem;
+  margin-bottom: 18px;
+}
+
+.privacy-contact-box p {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.contact-info {
+  margin-top: 30px;
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.contact-item {
+  background: rgba(255, 255, 255, 0.12);
+
+  border-radius: 20px;
+
+  padding: 25px;
+
+  backdrop-filter: blur(10px);
+}
+
+.contact-item i {
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+}
+
+.contact-item h4 {
+  margin-bottom: 10px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 992px) {
+  .privacy-highlight {
+    grid-template-columns: 1fr;
+  }
+
+  .privacy-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .privacy-sidebar {
+    position: relative;
+    top: 0;
+  }
+
+  .privacy-list {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-info {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .privacy-hero {
+    padding: 80px 20px 120px;
+  }
+
+  .privacy-hero h1 {
+    font-size: 2.8rem;
+  }
+
+  .privacy-section {
+    padding: 30px 24px;
+  }
+
+  .privacy-section h2 {
+    font-size: 1.5rem;
+  }
+}
+
+/* ================= ACCORDION ================= */
+
+.accordion-item {
+  display: flex;
+  flex-direction: column !important;
+
+  padding: 0 !important;
+
+  overflow: hidden;
+}
+
+.accordion-header {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  padding: 20px;
+}
+
+.accordion-title {
+  display: flex;
+  gap: 15px;
+
+  flex: 1;
+}
+
+.accordion-title i {
+  color: #e30613;
+
+  font-size: 1.3rem;
+
+  margin-top: 5px;
+}
+
+.accordion-btn {
+  width: 42px;
+  height: 42px;
+
+  border: none;
+
+  border-radius: 50%;
+
+  background: #fff1f2;
+
+  color: #e30613;
+
+  cursor: pointer;
+
+  transition: 0.3s ease;
+
+  flex-shrink: 0;
+}
+
+.accordion-btn:hover {
+  background: #e30613;
+  color: white;
+}
+
+.accordion-btn i {
+  transition: 0.3s ease;
+}
+
+/* CONTENT */
+
+.accordion-content {
+  max-height: 0;
+
+  overflow: hidden;
+
+  transition: all 0.4s ease;
+
+  padding: 0 20px;
+
+  border-top: 1px solid transparent;
+}
+
+.accordion-content p {
+  margin: 18px 0 20px;
+
+  color: #666;
+
+  line-height: 1.8;
+}
+
+/* ACTIVE */
+
+.accordion-item.active {
+  background: #fff1f2 !important;
+}
+
+.accordion-item.active .accordion-content {
+  max-height: 250px;
+
+  border-top: 1px solid #ffd5d9;
+}
+
+.accordion-item.active .accordion-btn i {
+  transform: rotate(180deg);
+}
