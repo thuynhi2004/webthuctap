@@ -16,9 +16,9 @@ try {
     $message =  $input['message'] ?? '';
 
     $bot = new Chatbot();
-    $reply = $bot->getResponse($message);
+    $result = $bot->getResponse($message);
 
-    echo json_encode(['reply' => $reply]);
+    echo json_encode($result);
 } catch (Exception $e) {
     echo json_encode(['reply' => 'Có lỗi xảy ra trên hệ thống: ' . $e->getMessage()]);
 }

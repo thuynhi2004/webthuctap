@@ -6,7 +6,7 @@ export default function Header(categories = []) {
 
       <div class="logo">
         <a href="#/">
-          VIETTEL SME
+          VIETTEL SVE
         </a>
       </div>
 
@@ -21,23 +21,23 @@ export default function Header(categories = []) {
 
           <div class="product-dropdown">
 
-            <a href="#" data-category="all">
+            <a href="#/marketplace" data-category="all">
               Tất cả sản phẩm
             </a>
 
-            <a href="#" data-category="1">
+            <a href="#/marketplace" data-category="1">
               Sản phẩm thiết yếu
             </a>
 
-            <a href="#" data-category="2">
+            <a href="#/marketplace" data-category="2">
               Quản trị doanh nghiệp
             </a>
 
-            <a href="#" data-category="3">
+            <a href="#/marketplace" data-category="3">
               Sản phẩm chuyên ngành
             </a>
 
-            <a href="#" data-category="4">
+            <a href="#/marketplace" data-category="4">
               Internet, viễn thông
             </a>
 
@@ -101,11 +101,17 @@ export default function Header(categories = []) {
 
               <div class="dropdown-menu">
 
-                ${
-                  user.role === "admin"
+              ${
+                user.role === "admin"
+                  ? `
+                    <a href="#/admin">
+                      Trang quản trị
+                    </a>
+                  `
+                  : user.role === "nhanvien"
                     ? `
-                      <a href="#/admin">
-                        Trang quản trị
+                      <a href="#/staff">
+                        Trang nhân viên
                       </a>
                     `
                     : `
@@ -113,7 +119,7 @@ export default function Header(categories = []) {
                         Quản lý tài khoản
                       </a>
                     `
-                }
+              }
 
                 <a href="#" id="logoutBtn">
                   Đăng xuất

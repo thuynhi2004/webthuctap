@@ -5,11 +5,7 @@ export default function Footer() {
       <div class="footer-top">
 
         <div class="footer-company">
-          <h2>VIETTEL SME</h2>
-
-          <p>
-            Phòng Dự án Khách hàng Doanh nghiệp - Viettel Cần Thơ
-          </p>
+          <h2>VIETTEL SVE</h2>
 
           <p>
             Địa chỉ: 210 Trần Phú, Ninh Kiều, Cần Thơ
@@ -27,7 +23,7 @@ export default function Footer() {
         <div class="footer-col">
           <h3>Khám phá</h3>
 
-          <a href="#">Sản phẩm SME</a>
+          <a href="#">Sản phẩm SVE</a>
           <a href="#">Dự án tiêu biểu</a>
           <a href="#">Đặt lịch tư vấn</a>
         </div>

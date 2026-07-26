@@ -20,3 +20,18 @@ export async function updateConsultStatus(data) {
 
   return await response.json();
 }
+
+export async function assignEmployee(data) {
+  const response = await fetch(
+    "http://localhost:8088/webthuctap/backend-tnc/api/assign_employee.php",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(data),
+    },
+  );
+
+  return await response.json();
+}

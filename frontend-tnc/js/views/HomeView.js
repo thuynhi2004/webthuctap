@@ -21,7 +21,7 @@ export default function HomeView(
         <div class="hero-text">
 
           <h1>
-            Chợ ứng dụng SME Viettel
+            Chợ ứng dụng SVE Viettel
           </h1>
 
           <p>
@@ -243,6 +243,7 @@ export default function HomeView(
               <select id="bookingTime">
                 <option value="">Chọn giờ</option>
                 <option value="09:00">09:00</option>
+                <option value="10:00">10:00</option>
                 <option value="13:30">13:30</option>
                 <option value="15:00">15:00</option>
               </select>

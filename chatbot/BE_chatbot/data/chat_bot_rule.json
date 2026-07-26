@@ -1,11 +1,7 @@
 [
   {
-    "keywords": ["chào", "xin chào", "hello"],
-    "response": "Xin chào! Tôi là trợ lý ảo Viettel. Tôi có thể hỗ trợ bạn về gói cước, tài khoản, tra cứu dịch vụ hoặc báo lỗi kỹ thuật. Bạn cần giúp gì?"
-  },
-  {
-    "keywords": ["sản phẩm", "giới thiệu", "dịch vụ", "giải pháp", "cung cấp"],
-    "response": "🛒 Danh sách sản phẩm/dịch vụ Viettel:\n1. Viettel CA - Chữ ký số: chứng thực chữ ký số điện tử\n2. SInvoice - Hóa đơn điện tử: quản lý hóa đơn điện tử\n3. Tendoo - Quản lý bán hàng: nền tảng quản lý bán hàng thông minh\n4. VContract - Hợp đồng điện tử: quản lý hợp đồng trực tuyến\n5. MySign - Ký số từ xa: ký số từ xa an toàn\n6. EasyHRM - Quản lý nhân sự: quản lý nhân sự toàn diện\n7. SContract - Hợp đồng điện tử cơ bản\n8. EasyBooks - Kế toán: phần mềm kế toán"
+    "keywords": ["chào", "xin chào", "hello", "xin chao"],
+    "response": "👋 Xin chào! Tôi là trợ lý ảo Viettel. Tôi có thể hỗ trợ bạn về gói cước, tài khoản, tra cứu dịch vụ hoặc báo lỗi kỹ thuật. Bạn cần giúp gì?"
   },
   {
     "keywords": [
@@ -51,33 +47,7 @@
     "keywords": ["my viettel", "ứng dụng", "app"],
     "response": "📱 Hướng dẫn My Viettel:\n- Tải app My Viettel từ App Store/Google Play\n- Đăng nhập bằng số điện thoại chính chủ\n- Quản lý gói cước, nạp thẻ, tra cứu lưu lượng, thanh toán hoá đơn\nBạn cần hướng dẫn thao tác nào?"
   },
-  {
-    "keywords": ["đăng ký chính chủ", "chính chủ", "cmnd", "cccd", "xác thực"],
-    "response": "📋 Đăng ký chính chủ:\n- Tất cả thuê bao di động phải đăng ký chính chủ theo quy định\n- Mang CMND/CCCD đến cửa hàng Viettel gần nhất\n- Kiểm tra thông tin thuê bao: *838#\nBạn cần hỗ trợ đăng ký chính chủ?"
-  },
-  {
-    "keywords": ["hỗ trợ", "tổng đài", "18008098", "liên hệ"],
-    "response": "📞 Tổng đài hỗ trợ Viettel:\n- Chăm sóc khách hàng: 18008098 (miễn phí)\n- Hỗ trợ kỹ thuật internet/truyền hình: 18008098\n- Đến cửa hàng Viettel gần nhất.\nBạn muốn kết nối với tổng đài nào?"
-  },
-  {
-    "keywords": [
-      "tư vấn",
-      "nhận tư vấn",
-      "cần tư vấn",
-      "đăng ký tư vấn",
-      "hỗ trợ tư vấn",
-      "tu van"
-    ],
-    "response": "📋 Để được tư vấn chi tiết về sản phẩm/dịch vụ, vui lòng nhấn nút bên dưới để điền thông tin. Chúng tôi sẽ liên hệ lại với bạn trong thời gian sớm nhất.<br><br><button onclick=\"openConsultation()\" style=\"background:#e03;color:#fff;border:none;padding:10px 24px;border-radius:8px;cursor:pointer;font-size:14px;width:100%\">📝 Nhận tư vấn ngay</button>"
-  },
-  {
-    "keywords": ["báo giá", "giá", "chi phí", "bao nhiêu tiền", "mức giá"],
-    "response": "💰 Giá của từng giải pháp sẽ phụ thuộc vào gói dịch vụ và nhu cầu sử dụng của doanh nghiệp. Bạn có thể xem chi tiết trong từng sản phẩm hoặc nhấn nút bên dưới để nhận báo giá chính xác.<br><br><button onclick=\"openConsultation()\" style=\"background:#e03;color:#fff;border:none;padding:10px 24px;border-radius:8px;cursor:pointer;font-size:14px;width:100%\">📋 Nhận tư vấn ngay</button>"
-  },
-  {
-    "keywords": ["khuyến mãi", "ưu đãi", "giảm giá", "khuyến mại"],
-    "response": "🎁 Viettel thường xuyên triển khai các chương trình ưu đãi dành cho doanh nghiệp. Bạn có thể theo dõi mục Tin tức hoặc Liên hệ để được cập nhật chương trình mới nhất."
-  },
+
   {
     "keywords": [
       "bảo mật",

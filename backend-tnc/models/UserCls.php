@@ -118,6 +118,5 @@ class UserCls {
 
         return $stmt->execute();
     }
-
     
 }

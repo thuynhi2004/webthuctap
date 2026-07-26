@@ -25,23 +25,18 @@ const tables = {
     ],
   },
 
-  order: {
-    title: "Quản lý đơn hàng",
-    columns: ["Mã đơn", "Khách hàng", "Tổng tiền", "Trạng thái", "Thao tác"],
-  },
-
   booking: {
     title: "Quản lý đặt lịch",
     columns: [
-      "ID",
+      "STT",
       "Tên khách hàng",
-      "Số điện thoại",
       "Tên công ty",
       "Email công ty",
       "Tên sản phẩm",
       "Giờ đặt lịch",
       "Ngày đặt",
       "Trạng thái",
+      "Nhân viên phụ trách",
       "Thao tác",
     ],
   },
@@ -87,6 +82,7 @@ export default function AdminView(
   bookings = [],
   contacts = [],
   reviews = [],
+  employees = [],
 ) {
   const current = tables[page];
 
@@ -165,63 +161,122 @@ export default function AdminView(
 
   if (page === "booking") {
     rows = bookings
-      .map(
-        (item, index) => `
+      .map((item, index) => {
+        let statusText = "";
+        let statusClass = "";
+
+        switch (item.status) {
+          case "waiting":
+            statusText = "Chờ phân công";
+            statusClass = "status-waiting";
+            break;
+
+          case "assigned":
+            statusText = "Đã phân công";
+            statusClass = "status-assigned";
+            break;
+
+          case "consulting":
+            statusText = "Đang tư vấn";
+            statusClass = "status-consulting";
+            break;
+
+          case "completed":
+            statusText = "Đã tư vấn";
+            statusClass = "status-completed";
+            break;
+
+          case "cancelled":
+            statusText = "Đã hủy";
+            statusClass = "status-cancelled";
+            break;
+
+          default:
+            statusText = item.status;
+        }
+
+        return `
         <tr>
+
           <td>${index + 1}</td>
+
           <td>${item.full_name}</td>
-          <td>${item.phone}</td>
+
           <td>${item.company_name}</td>
+
           <td>${item.company_email}</td>
+
           <td>${item.product_name}</td>
+
           <td>${item.booking_time}</td>
+
           <td>${item.booking_date}</td>
 
           <td>
-            ${
-              item.status === "pending"
-                ? "Chưa phản hồi"
-                : item.status === "approved"
-                  ? "Chấp nhận"
-                  : "Từ chối"
-            }
+            <span class="${statusClass}">
+              ${statusText}
+            </span>
           </td>
 
           <td>
-            ${
-              item.status === "pending"
-                ? `
-                  <button
-                    class="approve-btn"
-                    data-id="${item.id}">
-                    Chấp nhận
-                  </button>
+            ${item.employee_name || "Chưa phân công"}
+          </td>
 
-                  <button
-                    class="reject-btn"
-                    data-id="${item.id}">
-                    Từ chối
-                  </button>
+          <td>
+          ${
+            item.status === "waiting"
+              ? `
+                <select
+                  class="assign-employee-select"
+                  data-booking-id="${item.id}">
+
+                  <option value="">
+                    -- Phân công --
+                  </option>
+
+                  ${employees
+                    .map(
+                      (emp) => `
+                        <option value="${emp.id}">
+                          ${emp.name}
+                        </option>
+                      `,
+                    )
+                    .join("")}
+
+                </select>
+              `
+              : item.status === "assigned" || item.status === "consulting"
+                ? `
+                  <select
+                    class="change-employee-select"
+                    data-booking-id="${item.id}">
+
+                    ${employees
+                      .map(
+                        (emp) => `
+                          <option
+                            value="${emp.id}"
+                            ${emp.id == item.employee_id ? "selected" : ""}>
+                            ${emp.name}
+                          </option>
+                        `,
+                      )
+                      .join("")}
+
+                  </select>
                 `
                 : `
-                  <button
-                    class="view-reply-btn"
-                    data-name="${item.full_name}"
-                    data-phone="${item.phone}"
-                    data-company="${item.company_name}"
-                    data-email="${item.company_email}"
-                    data-product="${item.product_name}"
-                    data-date="${item.booking_date}"
-                    data-time="${item.booking_time}"
-                    data-status="${item.status}">
-                    Xem
-                  </button>
+                  <span style="color:#888;font-style:italic">
+                    Không thể phân công
+                  </span>
                 `
-            }
+          }
           </td>
+
         </tr>
-      `,
-      )
+      `;
+      })
       .join("");
   }
 
@@ -344,16 +399,24 @@ export default function AdminView(
     ? current.columns.map((item) => `<th>${item}</th>`).join("")
     : "";
 
-  const pendingBookings = bookings.filter(
-    (item) => item.status === "pending",
+  const waitingBookings = bookings.filter(
+    (item) => item.status === "waiting",
   ).length;
 
-  const approvedBookings = bookings.filter(
-    (item) => item.status === "approved",
+  const assignedBookings = bookings.filter(
+    (item) => item.status === "assigned",
   ).length;
 
-  const rejectedBookings = bookings.filter(
-    (item) => item.status === "rejected",
+  const consultingBookings = bookings.filter(
+    (item) => item.status === "consulting",
+  ).length;
+
+  const completedBookings = bookings.filter(
+    (item) => item.status === "completed",
+  ).length;
+
+  const cancelledBookings = bookings.filter(
+    (item) => item.status === "cancelled",
   ).length;
 
   const pendingContacts = contacts.filter(
@@ -404,9 +467,11 @@ export default function AdminView(
           <p>${bookings.length}</p>
 
           <small>
-            ${pendingBookings} chờ phản hồi<br>
-            ${approvedBookings} chấp nhận<br>
-            ${rejectedBookings} từ chối
+            ${waitingBookings} chờ phân công<br>
+            ${assignedBookings} đã phân công<br>
+            ${consultingBookings} đang tư vấn<br>
+            ${completedBookings} hoàn thành<br>
+            ${cancelledBookings} đã hủy
           </small>
         </div>
 
@@ -436,7 +501,7 @@ export default function AdminView(
       : "";
 
   const table =
-    page !== "dashboard"
+    page !== "dashboard" && page !== "statistic"
       ? `
         <div class="table-box">
 
@@ -571,13 +636,6 @@ export default function AdminView(
         </a>
 
         <a href="javascript:void(0)"
-           class="admin-link ${page === "order" ? "active" : ""}"
-           data-page="order">
-          <i class="fa-solid fa-cart-shopping"></i>
-          Quản lý đơn hàng
-        </a>
-
-        <a href="javascript:void(0)"
            class="admin-link ${page === "booking" ? "active" : ""}"
            data-page="booking">
           <i class="fa-solid fa-calendar-check"></i>
@@ -605,7 +663,7 @@ export default function AdminView(
           Thống kê
         </a>
 
-        <a href="#/" class="admin-home">
+        <a href="#/marketplace" class="admin-home">
           <i class="fa-solid fa-house-user"></i>
           Trang chủ
         </a>
@@ -620,17 +678,17 @@ export default function AdminView(
             ${
               page !== "dashboard"
                 ? `
-        <div class="admin-search">
+                  <div class="admin-search">
 
-          <input
-            type="text"
-            id="adminSearch"
-            placeholder="Tìm kiếm..."
-          >
+                    <input
+                      type="text"
+                      id="adminSearch"
+                      placeholder="Tìm kiếm..."
+                    >
 
-          <i class="fa-solid fa-magnifying-glass"></i>
+                    <i class="fa-solid fa-magnifying-glass"></i>
 
-        </div>
+                  </div>
       `
                 : ""
             }
@@ -640,6 +698,40 @@ export default function AdminView(
         ${cards}
 
         ${table}
+
+        ${
+          page === "statistic"
+            ? `
+              <div class="statistic-container">
+
+                <div class="chart-filter">
+
+                  <label for="chartSelect">
+                    Chọn biểu đồ:
+                  </label>
+
+                  <select id="chartSelect">
+
+                    <option value="bookingMonth">
+                      📈 Số lượt đặt lịch theo tháng
+                    </option>
+
+                    <option value="bookingProduct">
+                      📊 Số lượt đặt lịch theo sản phẩm
+                    </option>
+
+                  </select>
+
+                </div>
+
+                <div class="chart-box">
+                  <canvas id="statisticChart"></canvas>
+                </div>
+
+              </div>
+            `
+            : ""
+        }
 
         ${replyModal}
 
@@ -860,6 +952,7 @@ export default function AdminView(
         `
             : ""
         }
+
 
       </div>
 

@@ -907,6 +907,170 @@ td {
   }
 }
 
+/* =======================
+   BUTTON PHÂN CÔNG
+======================= */
+
+.assign-btn {
+  background: #e30613;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.assign-btn:hover {
+  background: #c20410;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(227, 6, 19, 0.25);
+}
+
+/* =======================
+   BUTTON ĐỔI NHÂN VIÊN
+======================= */
+
+.change-employee-btn {
+  background: #ffffff;
+  color: #e30613;
+  border: 2px solid #e30613;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.change-employee-btn:hover {
+  background: #e30613;
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(227, 6, 19, 0.25);
+}
+
+.status-waiting,
+.status-assigned,
+.status-consulting,
+.status-completed,
+.status-cancelled {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Chờ phân công */
+.status-waiting {
+  background: #fff3cd;
+  color: #856404;
+}
+
+/* Đã phân công */
+.status-assigned {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+/* Đang tư vấn */
+.status-consulting {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+/* Đã tư vấn */
+.status-completed {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+/* Đã hủy */
+.status-cancelled {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+#cancelAssign {
+  background: #ddd;
+}
+
+#saveAssign {
+  background: #e30613;
+
+  color: #fff;
+}
+
+/* ==========================
+   Dropdown phân công nhân viên
+========================== */
+
+.assign-employee-select,
+.change-employee-select {
+  width: 180px;
+  padding: 8px 12px;
+  border: 1px solid #dcdfe6;
+  border-radius: 8px;
+  background: #fff;
+  color: #333;
+  font-size: 14px;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.assign-employee-select:hover,
+.change-employee-select:hover {
+  border-color: #e30613;
+}
+
+.assign-employee-select:focus,
+.change-employee-select:focus {
+  border-color: #e30613;
+  box-shadow: 0 0 0 3px rgba(227, 6, 19, 0.15);
+}
+
+.assign-employee-select option,
+.change-employee-select option {
+  padding: 8px;
+}
+
+/*thống kê*/
+.statistic-container {
+  background: #fff;
+
+  border-radius: 12px;
+
+  padding: 30px;
+}
+
+.chart-filter {
+  margin-bottom: 25px;
+}
+
+.chart-filter select {
+  width: 320px;
+
+  padding: 10px 15px;
+
+  border-radius: 8px;
+}
+
+.chart-box {
+  width: 100%;
+
+  height: 500px;
+}
+
+.chart-box canvas {
+  width: 100% !important;
+
+  height: 100% !important;
+}
+
 /* ===========================
    Responsive
 =========================== */

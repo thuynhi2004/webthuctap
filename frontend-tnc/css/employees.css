@@ -1,0 +1,276 @@
+.employee-container {
+  padding: 35px;
+  background: #f5f7fb;
+  min-height: 100vh;
+}
+
+/*================ HEADER ================*/
+.employee-header {
+  background: #fff;
+  border-radius: 18px;
+  padding: 22px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.employee-info {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.employee-avatar {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: #e30613;
+  color: #fff;
+  font-size: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.employee-info h2 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.employee-info p {
+  color: #777;
+  margin-top: 6px;
+}
+
+.employee-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.employee-date {
+  color: #777;
+}
+
+/*================ CARD ================*/
+
+.employee-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  margin: 30px 0;
+}
+
+.employee-card {
+  background: #fff;
+  border-radius: 18px;
+  text-align: center;
+  padding: 28px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  transition: 0.35s;
+}
+
+.employee-card:hover {
+  transform: translateY(-6px);
+}
+
+.employee-card h3 {
+  font-size: 38px;
+  margin-bottom: 10px;
+}
+
+.employee-card h2 {
+  color: #e30613;
+  font-size: 34px;
+  margin-bottom: 8px;
+}
+
+.employee-card p {
+  color: #666;
+}
+
+/*================ TABLE ================*/
+.employee-table {
+  background: #fff;
+  border-radius: 18px;
+  padding: 25px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.employee-table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.employee-table-header input {
+  width: 260px;
+  padding: 10px 16px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  outline: none;
+}
+
+.employee-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.employee-table th {
+  background: #e30613;
+  color: #fff;
+  padding: 14px;
+}
+
+.employee-table td {
+  padding: 14px;
+  border-bottom: 1px solid #eee;
+  text-align: center;
+}
+
+.employee-table tr:hover {
+  background: #fafafa;
+}
+
+.employee-status {
+  padding: 6px 14px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.employee-status.waiting {
+  background: #fff4d8;
+  color: #b87900;
+}
+
+.employee-action-btn {
+  background: #e30613;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.employee-action-btn:hover {
+  background: #bf0812;
+}
+
+/*đăng nhập, đăng xuất*/
+.employee-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.employee-home,
+.employee-logout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 140px;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.employee-home {
+  background: #fff;
+  color: #e30613;
+  border: 2px solid #e30613;
+}
+
+.employee-home:hover {
+  background: #e30613;
+  color: #fff;
+}
+
+.employee-logout {
+  background: #e30613;
+  color: #fff;
+  border: 2px solid #e30613;
+}
+
+.employee-logout:hover {
+  background: #c20410;
+  border-color: #c20410;
+}
+
+.employee-status.consulting {
+  background: #dff4ff;
+  color: #0077cc;
+}
+
+.employee-status.completed {
+  background: #dff7e8;
+  color: #14833b;
+}
+
+.start-btn {
+  background: #ff9800;
+}
+
+.start-btn:hover {
+  background: #f57c00;
+}
+
+.finish-btn {
+  background: #2e7d32;
+}
+
+.finish-btn:hover {
+  background: #1b5e20;
+}
+
+.done-text {
+  color: #2e7d32;
+  font-weight: 600;
+}
+
+.employee-status-select {
+  width: 160px;
+  padding: 8px 12px;
+  border: 1px solid #dcdfe6;
+  border-radius: 8px;
+  background: #fff;
+  color: #333;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.employee-status-select:hover {
+  border-color: #e60028;
+}
+
+.employee-status-select:focus {
+  border-color: #e60028;
+  box-shadow: 0 0 0 3px rgba(230, 0, 40, 0.15);
+}
+
+.employee-status-select:disabled {
+  background: #f5f5f5;
+  color: #888;
+  cursor: not-allowed;
+  border-color: #ddd;
+}
+
+.employee-status-select option {
+  padding: 8px;
+}
+
+.employee-status.cancelled {
+  background: #ffe5e5;
+  color: #d93025;
+}

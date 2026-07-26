@@ -428,15 +428,26 @@
 
 /* Căn giữa bảng Đặt lịch */
 
-.profile-table td,
-.profile-table th {
+.booking-table td,
+.booking-table th {
   vertical-align: middle;
 }
 
 /* Riêng cột ghi chú */
 
-.profile-table td:last-child {
-  text-align: left;
+.booking-table td:last-child,
+.booking-table th:last-child {
+  text-align: center;
+}
+
+.booking-table {
+  overflow-x: auto;
+}
+
+.booking-table table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
 }
 
 /* Cột ngày giờ */
@@ -445,6 +456,66 @@
   color: #666;
   line-height: 1.7;
   font-size: 14px;
+}
+
+/* Sản phẩm */
+.booking-table th:nth-child(1),
+.booking-table td:nth-child(1) {
+  width: 22%;
+}
+
+/* Ngày giờ */
+.booking-table th:nth-child(2),
+.booking-table td:nth-child(2) {
+  width: 18%;
+  text-align: center;
+}
+
+/* Trạng thái */
+.booking-table th:nth-child(3),
+.booking-table td:nth-child(3) {
+  width: 18%;
+  text-align: center;
+}
+
+/* Ghi chú */
+.booking-table th:nth-child(4),
+.booking-table td:nth-child(4) {
+  width: 27%;
+}
+
+/* Thao tác */
+.booking-table th:nth-child(5),
+.booking-table td:nth-child(5) {
+  width: 15%;
+  text-align: center;
+}
+
+.cancel-booking-btn:hover {
+  background: #c40010;
+}
+
+.cancel-booking-btn {
+  background: #e60012;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.25s;
+}
+
+.cancel-booking-btn:hover:not(:disabled) {
+  background: #c40010;
+}
+
+.cancel-booking-btn:disabled {
+  background: #cfcfcf;
+  color: #888;
+  cursor: not-allowed;
+  opacity: 0.8;
 }
 
 /* Hiệu ứng hover */

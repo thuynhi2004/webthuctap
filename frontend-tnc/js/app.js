@@ -5,9 +5,12 @@ import OtpView from "./views/OtpView.js";
 import RegisterView from "./views/RegisterView.js";
 import HomeView from "./views/HomeView.js";
 import AdminView from "./views/AdminView.js";
+import EmployeesView from "./views/EmployeesView.js"; //trang nhân viên
 import ProductDetailView from "./views/ProductDetailView.js";
 
 import { getUsers, changePassword } from "./services/userService.js";
+
+import { getEmployees } from "./services/employeeService.js";
 
 import {
   getProducts,
@@ -21,6 +24,7 @@ import {
 import {
   getConsultRequests,
   updateConsultStatus,
+  assignEmployee,
 } from "./services/consultService.js";
 
 import {
@@ -46,8 +50,10 @@ import {
   getUserContacts,
 } from "./services/contactService.js";
 
+import { getStatistic } from "./services/statisticService.js";
+
 import ProfileView from "./views/ProfileView.js";
-import { getBookings } from "./services/bookingService.js";
+import { getBookings, cancelBooking } from "./services/bookingService.js";
 
 //trang tin tức sự kiện
 import NewsView from "./views/NewsView.js";
@@ -59,6 +65,8 @@ import PrivacyView from "./views/PrivacyView.js";
 
 import { getCustomerDetail } from "./services/customerService.js";
 
+import LandingView from "./views/LandingView.js";
+
 //document.getElementById("header").innerHTML = Header();
 //document.getElementById("footer").innerHTML = Footer();
 
@@ -66,7 +74,11 @@ function renderLayout() {
   const user = JSON.parse(localStorage.getItem("user"));
   const hash = window.location.hash;
 
-  if (user && user.role === "admin" && hash.startsWith("#/admin")) {
+  if (
+    user &&
+    (user.role === "admin" || user.role === "nhanvien") &&
+    (hash.startsWith("#/admin") || hash.startsWith("#/staff"))
+  ) {
     document.getElementById("header").innerHTML = "";
     document.getElementById("footer").innerHTML = "";
   } else {
@@ -80,6 +92,7 @@ function renderLayout() {
 
 let allProducts = [];
 let adminPackages = [];
+let employees = [];
 let users = [];
 let orders = [];
 let bookings = [];
@@ -101,6 +114,15 @@ async function renderHome() {
 async function router() {
   renderLayout();
   const hash = window.location.hash;
+
+  if (hash === "" || hash === "#/") {
+    document.getElementById("app").innerHTML = LandingView(allProducts);
+
+    initLandingSlider();
+    initNewsSlider();
+
+    return;
+  }
 
   // Trang đăng nhập
   if (hash === "#/login") {
@@ -179,6 +201,7 @@ async function router() {
     bookings = await getConsultRequests();
     contacts = await getContacts();
     reviews = await getReviewsAdmin();
+    employees = await getEmployees();
 
     document.getElementById("app").innerHTML = AdminView(
       adminPage,
@@ -188,6 +211,7 @@ async function router() {
       bookings,
       contacts,
       reviews,
+      employees,
     );
 
     addAdminEvent();
@@ -200,6 +224,33 @@ async function router() {
     addViewCustomerEvent();
     addEditProductEvent();
     addEditPackageEvent();
+    addAssignEmployeeEvent();
+
+    return;
+  }
+
+  if (hash === "#/staff") {
+    const user = JSON.parse(localStorage.getItem("user"));
+
+    if (!user || user.role !== "nhanvien") {
+      location.hash = "#/login";
+      return;
+    }
+
+    // lấy dữ liệu đặt lịch
+    bookings = await getConsultRequests();
+
+    // lọc dữ liệu đặt lịch theo từng nhân viên
+    bookings = bookings.filter(
+      (item) => Number(item.employee_id) === Number(user.id),
+    );
+
+    document.getElementById("app").innerHTML = EmployeesView(user, bookings);
+
+    // sự kiện của trang nhân viên
+    addLogoutEvent();
+    addEmployeeProcessEvent();
+    addEmployeeStatusEvent();
 
     return;
   }
@@ -225,6 +276,7 @@ async function router() {
     );
 
     initPriceFilter(packages); //lọc giá
+    addBookingPackageEvent();
 
     addTabEvent();
     addDetailEvent();
@@ -268,7 +320,6 @@ async function router() {
     document.getElementById("app").innerHTML = ProfileView(
       user,
       profileTab,
-      orders,
       contacts,
       reviews,
       bookings,
@@ -277,13 +328,35 @@ async function router() {
     addProfileTabEvent();
     addTogglePasswordEvent();
     addChangePasswordEvent();
+    addCancelBookingEvent();
 
     return;
   }
 
-  renderProducts();
+  if (hash === "#/marketplace") {
+    renderProducts();
+    return;
+  }
+
+  if (hash === "#/marketplace-contact") {
+    renderProducts();
+
+    setTimeout(() => {
+      const modal = document.getElementById("contactModal");
+
+      if (modal) {
+        modal.classList.add("show");
+      }
+    }, 50);
+
+    return;
+  }
+
+  document.getElementById("app").innerHTML = LandingView(allProducts);
+
+  //renderProducts();
   //Trang chủ
-  renderProducts();
+  //renderProducts();
 }
 
 function renderProducts() {
@@ -324,6 +397,7 @@ function renderProducts() {
   addContactEvent();
   addSendContactEvent();
   addProductMenuEvent();
+  openConsultFromProduct();
 
   const searchInput = document.getElementById("searchInput");
 
@@ -497,7 +571,7 @@ function validateBookingDate() {
   });
 }
 
-/*đặt lịch tư vấn*/
+/*khách hàng đặt lịch tư vấn*/
 function addConsultSubmitEvent() {
   const btn = document.getElementById("submitConsult");
 
@@ -506,25 +580,17 @@ function addConsultSubmitEvent() {
   btn.addEventListener("click", async () => {
     const data = {
       full_name: document.getElementById("fullName").value,
-
       phone: document.getElementById("phone").value,
-
       company_name: document.getElementById("companyName").value,
-
       company_email: document.getElementById("companyEmail").value,
-
       booking_date: document.getElementById("bookingDate").value,
-
       booking_time: document.getElementById("bookingTime").value,
-
       product_id: document.getElementById("productId").value,
-
       am_code: document.getElementById("amCode").value,
-
       broker_code: document.getElementById("brokerCode").value,
     };
 
-    // Thêm ở đây
+    // Kiểm tra dữ liệu
     if (
       !data.full_name ||
       !data.phone ||
@@ -538,27 +604,68 @@ function addConsultSubmitEvent() {
       return;
     }
 
-    const result = await createConsultRequest(data);
+    try {
+      const result = await createConsultRequest(data);
+      console.log(result);
 
-    if (result.success) {
+      // Đặt lịch thành công (không trùng)
+      if (result.success) {
+        alert(result.message);
+
+        clearConsultForm();
+
+        document.getElementById("consultModal").classList.remove("show");
+        return;
+      }
+
+      // Trùng lịch
+      if (result.duplicate) {
+        const ok = confirm(result.message);
+
+        // Giữ lịch cũ
+        if (!ok) {
+          return;
+        }
+
+        console.log("Gửi request lần 2...");
+
+        const result2 = await createConsultRequest({
+          ...data,
+          replace_booking_id: result.booking_id,
+        });
+
+        console.log("Result2:", result2);
+
+        alert(result2.message);
+
+        if (result2.success) {
+          clearConsultForm();
+
+          document.getElementById("consultModal").classList.remove("show");
+        }
+
+        return;
+      }
+
       alert(result.message);
-
-      // Reset form
-      document.getElementById("fullName").value = "";
-      document.getElementById("phone").value = "";
-      document.getElementById("companyName").value = "";
-      document.getElementById("companyEmail").value = "";
-      document.getElementById("bookingDate").value = "";
-      document.getElementById("bookingTime").value = "";
-      document.getElementById("productId").value = "";
-      document.getElementById("amCode").value = "";
-      document.getElementById("brokerCode").value = "";
-
-      document.getElementById("consultModal").classList.remove("show");
-    } else {
-      alert(result.message);
+    } catch (e) {
+      console.error(e);
+      alert("Có lỗi xảy ra, vui lòng thử lại!");
     }
   });
+}
+
+// Hàm xóa dữ liệu form
+function clearConsultForm() {
+  document.getElementById("fullName").value = "";
+  document.getElementById("phone").value = "";
+  document.getElementById("companyName").value = "";
+  document.getElementById("companyEmail").value = "";
+  document.getElementById("bookingDate").value = "";
+  document.getElementById("bookingTime").value = "";
+  document.getElementById("productId").value = "";
+  document.getElementById("amCode").value = "";
+  document.getElementById("brokerCode").value = "";
 }
 
 /*đăng nhập, đăng kí*/
@@ -611,8 +718,10 @@ function addLoginEvent() {
 
       if (result.user.role === "admin") {
         location.hash = "#/admin";
+      } else if (result.user.role === "nhanvien") {
+        location.hash = "#/staff";
       } else {
-        location.hash = "#/";
+        location.hash = "#/marketplace";
       }
     } else {
       alert(result.message);
@@ -632,7 +741,7 @@ function addLogoutEvent() {
 
     renderLayout();
 
-    location.hash = "#/";
+    location.hash = "#/marketplace";
   });
 }
 
@@ -715,6 +824,7 @@ function addAdminEvent() {
 
       if (adminPage === "booking") {
         bookings = await getConsultRequests();
+        employees = await getEmployees();
       }
 
       if (adminPage === "contact") {
@@ -733,7 +843,12 @@ function addAdminEvent() {
         bookings,
         contacts,
         reviews,
+        employees,
       );
+
+      if (adminPage === "statistic") {
+        renderStatisticChart();
+      }
 
       addAdminEvent();
       addReplyEvent();
@@ -745,8 +860,94 @@ function addAdminEvent() {
       addViewCustomerEvent();
       addEditProductEvent();
       addEditPackageEvent();
+      addAssignEmployeeEvent();
     });
   });
+}
+
+/*biểu đồ thống kê*/
+async function renderStatisticChart() {
+  const data = await getStatistic();
+
+  const select = document.getElementById("chartSelect");
+
+  const ctx = document.getElementById("statisticChart").getContext("2d");
+
+  let chart;
+
+  function draw() {
+    if (chart) chart.destroy();
+
+    if (select.value === "bookingMonth") {
+      chart = new Chart(ctx, {
+        type: "line",
+        data: {
+          labels: data.month.map((i) => i.month),
+          datasets: [
+            {
+              label: "Số lượt đặt lịch theo tháng",
+              data: data.month.map((i) => Number(i.total)),
+              borderColor: "#e30613",
+              backgroundColor: "#e30613",
+              fill: false,
+              tension: 0.3,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          scales: {
+            y: {
+              beginAtZero: true,
+              ticks: {
+                stepSize: 1,
+                precision: 0,
+              },
+            },
+          },
+        },
+      });
+    } else {
+      chart = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: data.product.map((i) => i.name),
+          datasets: [
+            {
+              label: "Số lượt đặt lịch theo sản phẩm",
+              data: data.product.map((i) => Number(i.total)),
+              backgroundColor: [
+                "#e30613",
+                "#ff6384",
+                "#36a2eb",
+                "#4bc0c0",
+                "#ffcd56",
+                "#9966ff",
+                "#ff9f40",
+                "#2ecc71",
+              ],
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          scales: {
+            y: {
+              beginAtZero: true,
+              ticks: {
+                stepSize: 1,
+                precision: 0,
+              },
+            },
+          },
+        },
+      });
+    }
+  }
+
+  draw();
+
+  select.onchange = draw;
 }
 
 /*liên hệ*/
@@ -955,6 +1156,29 @@ function addBookingEvent() {
     }
   });
 }
+/*khách hàng hủy đặt lịch*/
+function addCancelBookingEvent() {
+  const buttons = document.querySelectorAll(".cancel-booking-btn");
+  console.log(buttons); // kiểm tra có tìm thấy nút không
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      if (!confirm("Bạn có chắc muốn hủy lịch tư vấn này?")) {
+        return;
+      }
+
+      const id = btn.dataset.id;
+
+      const result = await cancelBooking(id);
+
+      if (result.success) {
+        alert("Đã hủy lịch tư vấn.");
+        location.reload();
+      } else {
+        alert(result.message || "Không thể hủy lịch.");
+      }
+    });
+  });
+}
 
 /*xử lý đặt lịch*/
 function addConsultStatusEvent() {
@@ -1037,6 +1261,175 @@ function addConsultStatusEvent() {
   });
 }
 
+/*phân công đặt lịch*/
+function addAssignEmployeeEvent() {
+  document
+    .querySelectorAll(".assign-employee-select, .change-employee-select")
+    .forEach((select) => {
+      // Lưu giá trị ban đầu
+      select.dataset.oldValue = select.value;
+
+      select.addEventListener("change", async () => {
+        const employeeId = select.value;
+        const bookingId = select.dataset.bookingId;
+
+        if (!employeeId) return;
+
+        // Nếu đã có nhân viên trước đó thì hỏi xác nhận
+        if (
+          select.classList.contains("change-employee-select") &&
+          employeeId !== select.dataset.oldValue
+        ) {
+          const ok = confirm(
+            "Bạn có chắc muốn đổi nhân viên phụ trách tư vấn không?",
+          );
+
+          if (!ok) {
+            select.value = select.dataset.oldValue;
+            return;
+          }
+        }
+
+        const result = await assignEmployee({
+          id: bookingId,
+          employee_id: employeeId,
+        });
+
+        alert(result.message);
+
+        if (!result.success) {
+          select.value = select.dataset.oldValue;
+          return;
+        }
+
+        // cập nhật giá trị mới
+        select.dataset.oldValue = employeeId;
+
+        bookings = await getConsultRequests();
+
+        document.getElementById("app").innerHTML = AdminView(
+          "booking",
+          users,
+          allProducts,
+          adminPackages,
+          bookings,
+          contacts,
+          reviews,
+          employees,
+        );
+
+        addAdminEvent();
+        addAssignEmployeeEvent();
+      });
+    });
+}
+
+/* nhân viên xử lý tư vấn */
+function addEmployeeProcessEvent() {
+  // mở modal
+  document.querySelectorAll(".employee-action-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.getElementById("employeeProcessModal").classList.add("show");
+
+      document.getElementById("processCustomer").value = btn.dataset.customer;
+
+      document.getElementById("processCompany").value = btn.dataset.company;
+
+      document.getElementById("processProduct").value = btn.dataset.product;
+
+      document.getElementById("processDate").value = btn.dataset.date;
+
+      document.getElementById("processTime").value = btn.dataset.time;
+
+      document.getElementById("saveProcess").dataset.id = btn.dataset.id;
+    });
+  });
+
+  // đóng modal
+  document
+    .getElementById("closeEmployeeProcess")
+    ?.addEventListener("click", () => {
+      document.getElementById("employeeProcessModal").classList.remove("show");
+    });
+
+  document
+    .getElementById("cancelEmployeeProcess")
+    ?.addEventListener("click", () => {
+      document.getElementById("employeeProcessModal").classList.remove("show");
+    });
+
+  // lưu xử lý
+  document
+    .getElementById("saveProcess")
+    ?.addEventListener("click", async () => {
+      const id = document.getElementById("saveProcess").dataset.id;
+
+      const note = document.getElementById("employeeNote").value;
+
+      const status = document.getElementById("employeeStatus").value;
+
+      const result = await updateConsultStatus({
+        id,
+        status,
+        note,
+      });
+
+      alert(result.message);
+
+      if (!result.success) return;
+
+      document.getElementById("employeeProcessModal").classList.remove("show");
+
+      const user = JSON.parse(localStorage.getItem("user"));
+
+      bookings = await getConsultRequests();
+
+      bookings = bookings.filter(
+        (item) => Number(item.employee_id) === Number(user.id),
+      );
+
+      document.getElementById("app").innerHTML = EmployeesView(user, bookings);
+
+      addLogoutEvent();
+      addEmployeeProcessEvent();
+    });
+}
+
+/*nhân viên cập nhật trạng thái*/
+function addEmployeeStatusEvent() {
+  document.querySelectorAll(".employee-status-select").forEach((select) => {
+    select.addEventListener("change", async () => {
+      const ok = confirm("Bạn có chắc muốn cập nhật trạng thái?");
+
+      if (!ok) {
+        router();
+        return;
+      }
+
+      const result = await updateConsultStatus({
+        id: select.dataset.id,
+        status: select.value,
+      });
+
+      alert(result.message);
+
+      if (!result.success) return;
+
+      const user = JSON.parse(localStorage.getItem("user"));
+
+      bookings = await getConsultRequests();
+
+      bookings = bookings.filter(
+        (item) => Number(item.employee_id) === Number(user.id),
+      );
+
+      document.getElementById("app").innerHTML = EmployeesView(user, bookings);
+
+      addLogoutEvent();
+      addEmployeeStatusEvent();
+    });
+  });
+}
 /*hiệu ứng sao đánh giá*/
 function addReviewStarEvent() {
   const stars = document.querySelectorAll(".star");
@@ -1236,21 +1629,56 @@ function initPriceFilter(packages) {
 
                     </div>
 
-                    <button class="buy-btn">
-                        Mua ngay
+                    <button
+                        class="buy-btn booking-package-btn"
+                        data-product="${item.product_id}">
+                        Đặt lịch
                     </button>
-
+                      
                 </div>
             `,
       )
       .join("");
+
+    addBookingPackageEvent();
   }
 
   render(Number(range.value));
-
   range.addEventListener("input", () => {
     render(Number(range.value));
   });
+}
+
+/*nút đặt lịch trang chi tiết*/
+function addBookingPackageEvent() {
+  document.querySelectorAll(".booking-package-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      // lưu sản phẩm được chọn
+      localStorage.setItem("consultProductId", btn.dataset.product);
+      // chuyển về Home
+      location.hash = "#/marketplace";
+    });
+  });
+}
+
+function openConsultFromProduct() {
+  const productId = localStorage.getItem("consultProductId");
+
+  if (!productId) return;
+
+  const modal = document.getElementById("consultModal");
+  const select = document.getElementById("productId");
+
+  if (!modal || !select) return;
+
+  modal.classList.add("show");
+
+  select.value = productId;
+
+  setMinDate();
+  validateBookingDate();
+
+  localStorage.removeItem("consultProductId");
 }
 
 /*đổi mật khẩu*/
@@ -1748,6 +2176,135 @@ function addEditPackageEvent() {
     });
 }
 
+/*banner trang landing*/
+function initLandingSlider() {
+  const slides = document.querySelectorAll(".banner-slide");
+  const dots = document.querySelectorAll(".dot");
+
+  const prev = document.querySelector(".banner-prev");
+  const next = document.querySelector(".banner-next");
+
+  let current = 0;
+
+  function show(index) {
+    slides.forEach((s) => s.classList.remove("active"));
+    dots.forEach((d) => d.classList.remove("active"));
+
+    slides[index].classList.add("active");
+    dots[index].classList.add("active");
+
+    current = index;
+  }
+
+  function nextSlide() {
+    current++;
+
+    if (current >= slides.length) {
+      current = 0;
+    }
+
+    show(current);
+  }
+
+  function prevSlide() {
+    current--;
+
+    if (current < 0) {
+      current = slides.length - 1;
+    }
+
+    show(current);
+  }
+
+  let auto = setInterval(nextSlide, 2000);
+
+  function resetAuto() {
+    clearInterval(auto);
+
+    auto = setInterval(nextSlide, 2000);
+  }
+
+  next.onclick = () => {
+    nextSlide();
+
+    resetAuto();
+  };
+
+  prev.onclick = () => {
+    prevSlide();
+
+    resetAuto();
+  };
+
+  dots.forEach((dot) => {
+    dot.onclick = () => {
+      show(Number(dot.dataset.index));
+
+      resetAuto();
+    };
+  });
+}
+
+function initNewsSlider() {
+  const grid = document.querySelector(".news-grid");
+  if (!grid) return;
+
+  let isDown = false;
+  let startX = 0;
+  let scrollLeft = 0;
+
+  // Auto chạy
+  let auto = setInterval(() => {
+    grid.scrollLeft += 1;
+
+    if (grid.scrollLeft >= grid.scrollWidth - grid.clientWidth) {
+      grid.scrollLeft = 0;
+    }
+  }, 25);
+
+  function restartAuto() {
+    clearInterval(auto);
+
+    auto = setInterval(() => {
+      grid.scrollLeft += 1;
+
+      if (grid.scrollLeft >= grid.scrollWidth - grid.clientWidth) {
+        grid.scrollLeft = 0;
+      }
+    }, 25);
+  }
+
+  grid.addEventListener("mousedown", (e) => {
+    isDown = true;
+    startX = e.pageX;
+    scrollLeft = grid.scrollLeft;
+
+    clearInterval(auto);
+
+    grid.style.cursor = "grabbing";
+  });
+
+  window.addEventListener("mouseup", () => {
+    if (!isDown) return;
+
+    isDown = false;
+
+    grid.style.cursor = "grab";
+
+    restartAuto();
+  });
+
+  grid.addEventListener("mousemove", (e) => {
+    if (!isDown) return;
+
+    e.preventDefault();
+
+    const walk = (e.pageX - startX) * 2;
+
+    grid.scrollLeft = scrollLeft - walk;
+  });
+}
+
 window.addEventListener("hashchange", router);
 
 window.openConsultation = function () {
@@ -1764,6 +2321,15 @@ window.openConsultation = function () {
 
   // Nếu chưa ở booking thì chuyển route
   location.hash = "#/booking";
+};
+
+window.contactBtn = function () {
+  if (location.hash === "#/marketplace") {
+    document.getElementById("contactModal")?.classList.add("show");
+    return;
+  }
+
+  location.hash = "#/marketplace-contact";
 };
 
 renderLayout();

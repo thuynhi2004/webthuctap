@@ -1,17 +1,4 @@
 function getBookingNote(item) {
-  if (item.status === "pending") {
-    return `<span class="status-pending">
-      Chờ nhân viên xác nhận lịch tư vấn
-    </span>`;
-  }
-
-  if (item.status === "rejected") {
-    return `<span class="status-cancel">
-      Lịch tư vấn đã bị từ chối
-    </span>`;
-  }
-
-  // Chỉ xử lý khi đã xác nhận
   const bookingDateTime = new Date(`${item.booking_date}T${item.booking_time}`);
 
   const now = new Date();
@@ -21,31 +8,55 @@ function getBookingNote(item) {
   const minutes = Math.floor(diff / 60000);
 
   const hours = Math.floor(minutes / 60);
+
   const mins = minutes % 60;
 
-  if (minutes > 60) {
-    return `
-      <span class="status-success">
-        Đã xác nhận. Buổi tư vấn còn ${hours} giờ ${mins} phút nữa.
-      </span>
-    `;
-  }
+  let timeLeft = `${hours} giờ ${mins} phút`;
 
-  if (minutes >= 0) {
-    return `<span style="color:#ff9800;font-weight:600">
-      🔔 Buổi tư vấn sẽ bắt đầu sau ${minutes} phút
-    </span>`;
-  }
+  switch (item.status) {
+    case "waiting":
+      return `
+        <span class="status-pending">
+          Yêu cầu của bạn đang chờ xác nhận.
+        </span>
+      `;
 
-  return `<span style="color:#666;font-weight:600">
-    ✅ Buổi tư vấn đã kết thúc
-  </span>`;
+    case "assigned":
+      return `
+        <span class="status-success">
+          Buổi tư vấn còn ${timeLeft}.
+        </span>
+      `;
+
+    case "consulting":
+      return `
+        <span style="color:#2196f3;font-weight:600">
+          Nhân viên đang tư vấn cho bạn.
+        </span>
+      `;
+
+    case "completed":
+      return `
+        <span style="color:#4caf50;font-weight:600">
+          Buổi tư vấn đã hoàn thành.
+        </span>
+      `;
+
+    case "cancelled":
+      return `
+        <span class="status-cancel">
+          Lịch tư vấn đã được hủy.
+        </span>
+      `;
+
+    default:
+      return "";
+  }
 }
 
 export default function ProfileView(
   user,
-  currentTab = "order",
-  orders = [],
+  currentTab = "user",
   contacts = [],
   reviews = [],
   bookings = [],
@@ -68,13 +79,6 @@ export default function ProfileView(
 
           <i class="fa-solid fa-user"></i>
           Hồ sơ cá nhân
-        </button>
-
-        <button
-          class="profile-tab ${currentTab === "order" ? "active" : ""}"
-          data-tab="order">
-          <i class="fa-solid fa-cart-shopping"></i>
-          Đơn hàng
         </button>
 
         <button
@@ -230,50 +234,6 @@ export default function ProfileView(
         </div>
 
         `
-            : ""
-        }
-
-        ${
-          currentTab === "order"
-            ? `
-              <h2>Đơn hàng của bạn</h2>
-
-              <div class="profile-table">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Mã đơn</th>
-                      <th>Tổng tiền</th>
-                      <th>Trạng thái</th>
-                    </tr>
-                  </thead>
-
-                  <tbody>
-                    ${
-                      orders.length
-                        ? orders
-                            .map(
-                              (item) => `
-                              <tr>
-                                <td>#${item.id}</td>
-                                <td>${item.total}</td>
-                                <td>${item.status}</td>
-                              </tr>
-                            `,
-                            )
-                            .join("")
-                        : `
-                            <tr>
-                              <td colspan="3">
-                                Chưa có đơn hàng
-                              </td>
-                            </tr>
-                          `
-                    }
-                  </tbody>
-                </table>
-              </div>
-            `
             : ""
         }
 
@@ -438,7 +398,7 @@ export default function ProfileView(
             ? `
               <h2>Lịch tư vấn của bạn</h2>
 
-              <div class="profile-table">
+              <div class="profile-table booking-table">
 
                 <table>
 
@@ -448,6 +408,7 @@ export default function ProfileView(
                       <th>Ngày giờ tư vấn</th>
                       <th>Trạng thái</th>
                       <th>Ghi chú</th>
+                      <th>Thao tác</th>
                     </tr>
                   </thead>
 
@@ -456,8 +417,33 @@ export default function ProfileView(
                     ${
                       bookings.length
                         ? bookings
-                            .map(
-                              (item) => `
+                            .map((item) => {
+                              let cancelBtn = "";
+
+                              const bookingTime = new Date(
+                                `${item.booking_date}T${item.booking_time}`,
+                              );
+
+                              const canCancel =
+                                bookingTime.getTime() - Date.now() >
+                                60 * 60 * 1000;
+
+                              if (
+                                item.status === "waiting" ||
+                                item.status === "assigned"
+                              ) {
+                                cancelBtn = `
+                                <button
+                                  class="cancel-booking-btn"
+                                  data-id="${item.id}"
+                                  ${!canCancel ? "disabled" : ""}
+                                  title="${!canCancel ? "Chỉ được hủy trước giờ tư vấn ít nhất 1 giờ." : ""}">
+                                  Hủy lịch
+                                </button>
+                              `;
+                              }
+
+                              return `
                                 <tr>
 
                                   <td>
@@ -474,28 +460,38 @@ export default function ProfileView(
                                   </td>
 
                                   <td>
+
                                     ${
-                                      item.status === "pending"
+                                      item.status === "waiting"
                                         ? `<span class="status-pending">Chờ xác nhận</span>`
-                                        : item.status === "approved"
+                                        : item.status === "assigned"
                                           ? `<span class="status-success">Đã xác nhận</span>`
-                                          : `<span class="status-cancel">Đã từ chối</span>`
+                                          : item.status === "consulting"
+                                            ? `<span class="status-info">Đang tư vấn</span>`
+                                            : item.status === "completed"
+                                              ? `<span class="status-success">Hoàn thành</span>`
+                                              : `<span class="status-cancel">Đã hủy</span>`
                                     }
+
                                   </td>
 
                                   <td>
                                     <div class="booking-note">
-                                        ${item.note ? item.note : getBookingNote(item)}
+                                      ${item.note ? item.note : getBookingNote(item)}
                                     </div>
                                   </td>
 
+                                  <td>
+                                    ${cancelBtn}
+                                  </td>
+
                                 </tr>
-                              `,
-                            )
+                              `;
+                            })
                             .join("")
                         : `
                             <tr>
-                              <td colspan="4">
+                              <td colspan="5">
                                 Chưa có lịch tư vấn nào.
                               </td>
                             </tr>

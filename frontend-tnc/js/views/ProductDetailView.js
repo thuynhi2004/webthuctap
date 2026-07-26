@@ -9,7 +9,7 @@ export default function ProductDetailView(
   
     <div class="breadcrumb">
 
-      <a href="#home">
+      <a href="#/marketplace">
         Chợ ứng dụng
       </a>
 
@@ -196,9 +196,11 @@ export default function ProductDetailView(
 
                           </div>
 
-                          <button class="buy-btn">
-                            Mua ngay
-                          </button>
+                            <button
+                                class="buy-btn booking-package-btn"
+                                data-product="${item.product_id}">
+                                Đặt lịch
+                            </button>
 
                         </div>
                       `,
